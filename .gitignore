@@ -1,0 +1,31 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Frontend
+node_modules/
+dist/
+.angular/
+
+# Environment variables
+.env
+.env.*
+
+# Datasets and models
+data/raw/*
+data/processed/*
+models/*
+
+# Machine learning experiments
+mlruns/
+mlartifacts/
+mlflow.db
+
+# macOS
+.DS_Store
+
+# Coverage
+.coverage
+htmlcov/
