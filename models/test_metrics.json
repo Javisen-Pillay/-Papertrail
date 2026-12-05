@@ -3,13 +3,13 @@
     "id": "scikit-learn",
     "model": "TF-IDF + Logistic Regression",
     "evaluation_split": "test",
-    "test_samples": 184,
-    "accuracy": 0.7445652173913043,
-    "precision": 0.5057724957555179,
-    "recall": 0.6,
-    "f1_score": 0.5449370552818829,
-    "inference_time_seconds": 0.0438,
-    "average_inference_ms": 0.2378,
+    "test_samples": 1670,
+    "accuracy": 0.9562874251497006,
+    "precision": 0.9637406560789646,
+    "recall": 0.9562874251497007,
+    "f1_score": 0.9558751191848126,
+    "inference_time_seconds": 0.4495,
+    "average_inference_ms": 0.2692,
     "labels": [
       "contract",
       "invoice",
@@ -19,31 +19,31 @@
     ],
     "confusion_matrix": [
       [
+        332,
+        1,
         0,
-        39,
+        0,
+        1
+      ],
+      [
+        0,
+        334,
         0,
         0,
         0
       ],
       [
+        1,
         0,
-        75,
-        0,
+        333,
         0,
         0
       ],
       [
         0,
+        70,
         0,
-        0,
-        8,
-        0
-      ],
-      [
-        0,
-        0,
-        0,
-        54,
+        264,
         0
       ],
       [
@@ -51,7 +51,7 @@
         0,
         0,
         0,
-        8
+        334
       ]
     ]
   },
@@ -59,13 +59,13 @@
     "id": "optimized",
     "model": "Optimized Logistic Regression",
     "evaluation_split": "test",
-    "test_samples": 184,
-    "accuracy": 0.9184782608695652,
-    "precision": 0.7571203776553894,
-    "recall": 0.764102564102564,
-    "f1_score": 0.7575713892403398,
-    "inference_time_seconds": 0.0461,
-    "average_inference_ms": 0.2507,
+    "test_samples": 1670,
+    "accuracy": 0.9976047904191617,
+    "precision": 0.9976225696443599,
+    "recall": 0.9976047904191617,
+    "f1_score": 0.9976047528443237,
+    "inference_time_seconds": 0.4779,
+    "average_inference_ms": 0.2862,
     "labels": [
       "contract",
       "invoice",
@@ -75,31 +75,31 @@
     ],
     "confusion_matrix": [
       [
-        32,
-        7,
+        331,
+        2,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        334,
         0,
         0,
         0
       ],
       [
         0,
-        75,
         0,
+        334,
         0,
         0
       ],
       [
         0,
+        1,
         0,
-        0,
-        8,
-        0
-      ],
-      [
-        0,
-        0,
-        0,
-        54,
+        333,
         0
       ],
       [
@@ -107,7 +107,7 @@
         0,
         0,
         0,
-        8
+        334
       ]
     ]
   },
@@ -115,13 +115,13 @@
     "id": "pytorch",
     "model": "PyTorch Neural Network",
     "evaluation_split": "test",
-    "test_samples": 184,
-    "accuracy": 0.9510869565217391,
-    "precision": 0.7714285714285715,
-    "recall": 0.7973333333333333,
-    "f1_score": 0.78327310273619,
-    "inference_time_seconds": 0.0366,
-    "average_inference_ms": 0.1988,
+    "test_samples": 1670,
+    "accuracy": 0.8862275449101796,
+    "precision": 0.915591869076466,
+    "recall": 0.8862275449101797,
+    "f1_score": 0.8778747700004775,
+    "inference_time_seconds": 0.383,
+    "average_inference_ms": 0.2294,
     "labels": [
       "contract",
       "invoice",
@@ -131,31 +131,31 @@
     ],
     "confusion_matrix": [
       [
-        39,
+        315,
+        18,
         0,
+        0,
+        1
+      ],
+      [
+        0,
+        334,
         0,
         0,
         0
       ],
       [
         0,
-        74,
         0,
+        333,
         1,
         0
       ],
       [
+        34,
+        136,
         0,
-        0,
-        0,
-        8,
-        0
-      ],
-      [
-        0,
-        0,
-        0,
-        54,
+        164,
         0
       ],
       [
@@ -163,7 +163,7 @@
         0,
         0,
         0,
-        8
+        334
       ]
     ]
   },
@@ -171,13 +171,13 @@
     "id": "transformer",
     "model": "DistilBERT + LoRA",
     "evaluation_split": "test",
-    "test_samples": 184,
-    "accuracy": 0.717391304347826,
-    "precision": 0.9181102362204724,
-    "recall": 0.8074074074074075,
-    "f1_score": 0.7628005657708627,
-    "inference_time_seconds": 2.4853,
-    "average_inference_ms": 13.5069,
+    "test_samples": 1670,
+    "accuracy": 0.9994011976047904,
+    "precision": 0.9994029850746269,
+    "recall": 0.9994011976047904,
+    "f1_score": 0.9994011962628552,
+    "inference_time_seconds": 33.2934,
+    "average_inference_ms": 19.9361,
     "labels": [
       "contract",
       "invoice",
@@ -187,7 +187,7 @@
     ],
     "confusion_matrix": [
       [
-        39,
+        334,
         0,
         0,
         0,
@@ -195,23 +195,23 @@
       ],
       [
         0,
-        75,
+        333,
+        1,
         0,
+        0
+      ],
+      [
+        0,
+        0,
+        334,
         0,
         0
       ],
       [
         0,
         0,
-        8,
         0,
-        0
-      ],
-      [
-        0,
-        52,
-        0,
-        2,
+        334,
         0
       ],
       [
@@ -219,7 +219,7 @@
         0,
         0,
         0,
-        8
+        334
       ]
     ]
   }

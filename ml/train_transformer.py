@@ -115,14 +115,14 @@ def compute_metrics(eval_prediction):
 
 training_args = TrainingArguments(
     output_dir="models/transformer_checkpoints",
-    num_train_epochs=5,
+    num_train_epochs=3,
     per_device_train_batch_size=8,
     per_device_eval_batch_size=8,
     learning_rate=5e-4,
     weight_decay=0.01,
     eval_strategy="epoch",
     save_strategy="no",
-    logging_steps=10,
+    logging_steps=100,
     report_to="none",
     dataloader_pin_memory=False,
     seed=42,

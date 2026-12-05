@@ -1,9 +1,9 @@
 {
   "model": "Optimized Logistic Regression",
   "evaluation_split": "validation",
-  "accuracy": 0.6814159292035398,
-  "precision": 0.49565217391304345,
-  "recall": 0.6,
-  "f1_score": 0.5294117647058824,
-  "training_time_seconds": 0.0067
+  "accuracy": 0.9715355805243445,
+  "precision": 0.9750819672131147,
+  "recall": 0.9715355805243446,
+  "f1_score": 0.9713907060681255,
+  "training_time_seconds": 0.1372
 }
