@@ -1,0 +1,16 @@
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+sqlalchemy==2.1.10
+psycopg[binary]==3.3.9
+python-multipart==0.0.34
+python-dotenv==1.2.4
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+pymupdf==2.2
+pytesseract==0.3.13
+Pillow==13.0.0
+pytest
+pytest-cov
+httpx
