@@ -14,8 +14,6 @@ dist/
 .env.*
 
 # Datasets and models
-data/raw/*
-data/processed/*
 models/*
 
 # Machine learning experiments

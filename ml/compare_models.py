@@ -5,6 +5,7 @@ files = [
     "models/sklearn_metrics.json",
     "models/pytorch_metrics.json",
     "models/transformer_metrics.json",
+    "models/optimized_metrics.json",
 ]
 
 results = []
