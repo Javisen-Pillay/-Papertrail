@@ -1,0 +1,226 @@
+[
+  {
+    "id": "scikit-learn",
+    "model": "TF-IDF + Logistic Regression",
+    "evaluation_split": "test",
+    "test_samples": 184,
+    "accuracy": 0.7445652173913043,
+    "precision": 0.5057724957555179,
+    "recall": 0.6,
+    "f1_score": 0.5449370552818829,
+    "inference_time_seconds": 0.0438,
+    "average_inference_ms": 0.2378,
+    "labels": [
+      "contract",
+      "invoice",
+      "letter",
+      "receipt",
+      "report"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        39,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        75,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        54,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        8
+      ]
+    ]
+  },
+  {
+    "id": "optimized",
+    "model": "Optimized Logistic Regression",
+    "evaluation_split": "test",
+    "test_samples": 184,
+    "accuracy": 0.9184782608695652,
+    "precision": 0.7571203776553894,
+    "recall": 0.764102564102564,
+    "f1_score": 0.7575713892403398,
+    "inference_time_seconds": 0.0461,
+    "average_inference_ms": 0.2507,
+    "labels": [
+      "contract",
+      "invoice",
+      "letter",
+      "receipt",
+      "report"
+    ],
+    "confusion_matrix": [
+      [
+        32,
+        7,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        75,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        54,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        8
+      ]
+    ]
+  },
+  {
+    "id": "pytorch",
+    "model": "PyTorch Neural Network",
+    "evaluation_split": "test",
+    "test_samples": 184,
+    "accuracy": 0.9510869565217391,
+    "precision": 0.7714285714285715,
+    "recall": 0.7973333333333333,
+    "f1_score": 0.78327310273619,
+    "inference_time_seconds": 0.0366,
+    "average_inference_ms": 0.1988,
+    "labels": [
+      "contract",
+      "invoice",
+      "letter",
+      "receipt",
+      "report"
+    ],
+    "confusion_matrix": [
+      [
+        39,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        74,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        54,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        8
+      ]
+    ]
+  },
+  {
+    "id": "transformer",
+    "model": "DistilBERT + LoRA",
+    "evaluation_split": "test",
+    "test_samples": 184,
+    "accuracy": 0.717391304347826,
+    "precision": 0.9181102362204724,
+    "recall": 0.8074074074074075,
+    "f1_score": 0.7628005657708627,
+    "inference_time_seconds": 2.4853,
+    "average_inference_ms": 13.5069,
+    "labels": [
+      "contract",
+      "invoice",
+      "letter",
+      "receipt",
+      "report"
+    ],
+    "confusion_matrix": [
+      [
+        39,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        75,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        8,
+        0,
+        0
+      ],
+      [
+        0,
+        52,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        8
+      ]
+    ]
+  }
+]
