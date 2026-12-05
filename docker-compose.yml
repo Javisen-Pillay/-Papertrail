@@ -1,3 +1,5 @@
+name: docintel
+
 services:
   db:
     image: postgres:16
@@ -10,6 +12,46 @@ services:
       - "127.0.0.1:5434:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docintel"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: papertrail-backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://docintel:docintel_dev@db:5432/docintel
+      HF_HOME: /app/hf_cache
+    ports:
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - ./models:/app/models:ro
+      - hf_cache:/app/hf_cache
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: papertrail-frontend
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on:
+      backend:
+        condition: service_healthy
 
 volumes:
   postgres_data:
+  hf_cache:
