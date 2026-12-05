@@ -1,0 +1,42 @@
+<aside class="sidebar">
+
+  <div class="brand">
+    <div class="brand-icon">
+      <mat-icon>description</mat-icon>
+    </div>
+
+    <div>
+      <h2>Papertrail</h2>
+      <span>Document Intelligence</span>
+    </div>
+  </div>
+
+  <p class="section-label">WORKSPACE</p>
+
+  <nav>
+    @for (link of links; track link.path) {
+      <a
+        [routerLink]="link.path"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <mat-icon>{{ link.icon }}</mat-icon>
+        {{ link.label }}
+      </a>
+    }
+  </nav>
+
+  <div class="sidebar-footer">
+    <p>Machine Learning Platform</p>
+
+    <div class="connection">
+      <span
+        class="status-dot"
+        [class.connected]="connected()"
+      ></span>
+
+      {{ connected() ? 'API connected' : 'API disconnected' }}
+    </div>
+  </div>
+
+</aside>

@@ -2,7 +2,7 @@ import json
 import mlflow
 
 mlflow.set_tracking_uri("sqlite:///mlflow.db")
-mlflow.set_experiment("DocIntel Document Classification")
+mlflow.set_experiment("Papertrail Document Classification")
 
 experiments = [
     {

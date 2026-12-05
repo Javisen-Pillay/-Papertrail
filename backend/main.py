@@ -35,7 +35,7 @@ async def lifespan(app):
 
 
 app = FastAPI(
-    title="DocIntel API",
+    title="Papertrail API",
     version="1.0.0",
     description="AI-powered document intelligence",
     lifespan=lifespan,

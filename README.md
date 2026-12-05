@@ -1,4 +1,4 @@
-# DocIntel
+# Papertrail
 
 An AI-powered document intelligence platform that classifies
 documents, extracts information and evaluates machine learning models.

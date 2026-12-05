@@ -1,0 +1,108 @@
+<div class="page-header">
+
+  <div>
+    <h1>Dashboard</h1>
+    <p>Monitor document classification and model performance.</p>
+  </div>
+
+  <a mat-flat-button routerLink="/upload">
+    <mat-icon>add</mat-icon>
+    Upload document
+  </a>
+
+</div>
+
+@if (error()) {
+  <div class="error-message">{{ error() }}</div>
+}
+
+@if (loading()) {
+  <p class="muted">Loading dashboard...</p>
+}
+
+<div class="stats-grid">
+
+  <div class="panel stat-card">
+    <mat-icon>description</mat-icon>
+    <p>Total documents</p>
+    <h2>{{ stats()?.total_documents ?? 0 }}</h2>
+  </div>
+
+  <div class="panel stat-card">
+    <mat-icon>verified</mat-icon>
+    <p>Average confidence</p>
+    <h2>{{ (stats()?.average_confidence ?? 0) | percent:'1.1-1' }}</h2>
+  </div>
+
+  <div class="panel stat-card">
+    <mat-icon>psychology</mat-icon>
+    <p>ML models</p>
+    <h2>{{ stats()?.available_models ?? 0 }}</h2>
+  </div>
+
+  <div class="panel stat-card">
+    <mat-icon>trending_up</mat-icon>
+    <p>Best validation F1</p>
+    <h2>{{ bestF1() | percent:'1.2-2' }}</h2>
+  </div>
+
+</div>
+
+<div class="charts-grid">
+
+  <section class="panel">
+    <h3>Document categories</h3>
+    <div #categoryChart class="chart"></div>
+  </section>
+
+  <section class="panel">
+    <h3>Model F1 comparison</h3>
+    <div #modelChart class="chart"></div>
+  </section>
+
+</div>
+
+<section class="panel">
+
+  <div class="table-heading">
+    <h3>Recent documents</h3>
+    <a mat-button routerLink="/documents">View all</a>
+  </div>
+
+  <div class="table-wrapper">
+    <table>
+
+      <thead>
+        <tr>
+          <th>Filename</th>
+          <th>Category</th>
+          <th>Model</th>
+          <th>Confidence</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (document of documents(); track document.id) {
+          <tr>
+            <td>{{ document.filename }}</td>
+            <td>
+              <span class="category-badge">
+                {{ document.category }}
+              </span>
+            </td>
+            <td>{{ document.model }}</td>
+            <td>{{ document.confidence | percent:'1.1-1' }}</td>
+            <td>{{ document.created_at | date:'mediumDate' }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5">No documents available.</td>
+          </tr>
+        }
+      </tbody>
+
+    </table>
+  </div>
+
+</section>

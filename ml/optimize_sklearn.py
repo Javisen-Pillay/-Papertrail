@@ -20,7 +20,7 @@ train = pd.read_csv("data/processed/train.csv")
 validation = pd.read_csv("data/processed/validation.csv")
 
 mlflow.set_tracking_uri("sqlite:///mlflow.db")
-mlflow.set_experiment("DocIntel Hyperparameter Optimization")
+mlflow.set_experiment("Papertrail Hyperparameter Optimization")
 
 
 def build_model(params):
