@@ -1,6 +1,6 @@
 <div class="page-header">
   <div>
-    <h1>Upload document</h1>
+    <h1>{{ demoMode ? 'Classify a sample' : 'Upload document' }}</h1>
     <p>Extract text and classify documents using machine learning.</p>
   </div>
 </div>
@@ -11,6 +11,23 @@
 
 <section class="panel upload-panel">
 
+  @if (demoMode) {
+    <div class="upload-area">
+      <mat-icon>description</mat-icon>
+      <h3>Try a sample document</h3>
+      <p>Select a sample to test document extraction and classification.</p>
+      <p class="muted">No personal files are uploaded or stored.</p>
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Sample document</mat-label>
+      <mat-select [(ngModel)]="selectedSample" [disabled]="loading()">
+        @for (sample of samples; track sample) {
+          <mat-option [value]="sample">{{ sample }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  } @else {
   <div class="upload-area">
     <mat-icon>cloud_upload</mat-icon>
     <h3>Select a document</h3>
@@ -39,6 +56,8 @@
     }
   </div>
 
+  }
+
   <mat-form-field appearance="outline">
     <mat-label>Classification model</mat-label>
     <mat-select [(ngModel)]="selectedModel" [disabled]="loading()">
@@ -52,7 +71,7 @@
 
   <button
     mat-flat-button
-    [disabled]="!file() || loading()"
+    [disabled]="(!demoMode && !file()) || loading()"
     (click)="classify()"
   >
     <mat-icon>psychology</mat-icon>

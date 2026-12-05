@@ -1,3 +1,4 @@
+import { environment } from '../../../environments/environment';
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -33,6 +34,17 @@ export class Upload {
   loading = signal(false);
   error = signal('');
 
+  demoMode = environment.demoMode;
+
+  selectedSample = 'invoice.pdf';
+
+  samples = [
+    'invoice.pdf',
+    'receipt.png',
+    'scanned_receipt.pdf',
+    'contract.txt'
+  ];
+
   selectedModel = 'scikit-learn';
 
   models = [
@@ -40,7 +52,10 @@ export class Upload {
     { id: 'optimized', name: 'Optimized Logistic Regression' },
     { id: 'pytorch', name: 'PyTorch Neural Network' },
     { id: 'transformer', name: 'DistilBERT + LoRA' }
-  ];
+  ].filter(model =>
+    !this.demoMode ||
+    ['scikit-learn', 'optimized'].includes(model.id)
+  );
 
   onFileSelected(event: Event) {
     const input = event.target as HTMLInputElement;
@@ -63,13 +78,20 @@ export class Upload {
   classify() {
     const file = this.file();
 
-    if (!file || this.loading()) return;
+    if ((!file && !this.demoMode) || this.loading()) return;
 
     this.loading.set(true);
     this.error.set('');
     this.result.set(null);
 
-    this.api.uploadDocument(file, this.selectedModel).subscribe({
+    const request = this.demoMode
+      ? this.api.classifySample(
+          this.selectedSample,
+          this.selectedModel
+        )
+      : this.api.uploadDocument(file!, this.selectedModel);
+
+    request.subscribe({
       next: result => {
         this.result.set(result);
         this.loading.set(false);

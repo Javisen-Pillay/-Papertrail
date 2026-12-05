@@ -1,3 +1,4 @@
+import { environment } from '../../environments/environment';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -14,7 +15,7 @@ import {
 export class Api {
 
   private http = inject(HttpClient);
-  private baseUrl = '/api';
+  private baseUrl = `${environment.apiUrl}/api`;
 
   getStats(): Observable<DashboardStats> {
     return this.http.get<DashboardStats>(
@@ -56,6 +57,17 @@ export class Api {
     );
   }
 
+  classifySample(
+    sample: string,
+    model: string
+  ): Observable<DocumentResult> {
+    return this.http.post<DocumentResult>(
+      `${this.baseUrl}/demo/classify`,
+      null,
+      { params: { sample, model } }
+    );
+  }
+
   deleteDocument(id: number) {
     return this.http.delete(
       `${this.baseUrl}/documents/${id}`
@@ -63,6 +75,6 @@ export class Api {
   }
 
   health() {
-    return this.http.get<{ status: string }>('/health');
+    return this.http.get<{ status: string }>(`${environment.apiUrl}/health`);
   }
 }

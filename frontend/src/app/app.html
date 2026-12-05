@@ -10,6 +10,17 @@
     </header>
 
     <main>
+      @if (demoMode) {
+        <div class="demo-banner">
+          <strong>Public demo</strong>
+          <p>
+            Classify sample documents using two lightweight ML models.
+            All four models and persistent document history are available
+            in the local Docker version.
+          </p>
+        </div>
+      }
+
       <router-outlet />
     </main>
 

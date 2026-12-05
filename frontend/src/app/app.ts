@@ -1,3 +1,4 @@
+import { environment } from '../environments/environment';
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Sidebar } from './components/sidebar/sidebar';
@@ -8,4 +9,6 @@ import { Sidebar } from './components/sidebar/sidebar';
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App {}
+export class App {
+  demoMode = environment.demoMode;
+}
