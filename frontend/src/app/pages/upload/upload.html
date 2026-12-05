@@ -1,6 +1,6 @@
 <div class="page-header">
   <div>
-    <h1>{{ demoMode ? 'Classify a sample' : 'Upload document' }}</h1>
+    <h1>Classify a document</h1>
     <p>Extract text and classify documents using machine learning.</p>
   </div>
 </div>
@@ -12,6 +12,28 @@
 <section class="panel upload-panel">
 
   @if (demoMode) {
+    <div class="input-mode">
+      <button
+        mat-stroked-button
+        [class.active-mode]="inputMode === 'upload'"
+        [disabled]="loading()"
+        (click)="changeMode('upload')">
+        <mat-icon>cloud_upload</mat-icon>
+        Upload your file
+      </button>
+
+      <button
+        mat-stroked-button
+        [class.active-mode]="inputMode === 'sample'"
+        [disabled]="loading()"
+        (click)="changeMode('sample')">
+        <mat-icon>description</mat-icon>
+        Try a sample
+      </button>
+    </div>
+  }
+
+  @if (demoMode && inputMode === 'sample') {
     <div class="upload-area">
       <mat-icon>description</mat-icon>
       <h3>Try a sample document</h3>
@@ -31,13 +53,25 @@
   <div class="upload-area">
     <mat-icon>cloud_upload</mat-icon>
     <h3>Select a document</h3>
-    <p>PDF, PNG, JPG, JPEG, TIFF or TXT</p>
+    <p>{{ demoMode
+      ? 'PDF, PNG, JPG, JPEG or TXT'
+      : 'PDF, PNG, JPG, JPEG, TIFF or TXT' }}</p>
     <p class="muted">Maximum file size: 5 MB</p>
+
+    @if (demoMode) {
+      <p class="muted">Maximum 5 PDF pages.</p>
+      <p class="muted">
+        Files are processed temporarily.
+        Do not upload confidential documents.
+      </p>
+    }
 
     <input
       #fileInput
       type="file"
-      accept=".pdf,.png,.jpg,.jpeg,.tiff,.txt"
+      [accept]="demoMode
+        ? '.pdf,.png,.jpg,.jpeg,.txt'
+        : '.pdf,.png,.jpg,.jpeg,.tiff,.txt'"
       (change)="onFileSelected($event)"
       [disabled]="loading()"
       hidden
@@ -71,7 +105,7 @@
 
   <button
     mat-flat-button
-    [disabled]="(!demoMode && !file()) || loading()"
+    [disabled]="(!(demoMode && inputMode === 'sample') && !file()) || loading()"
     (click)="classify()"
   >
     <mat-icon>psychology</mat-icon>

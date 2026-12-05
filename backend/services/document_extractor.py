@@ -31,7 +31,7 @@ def extract_pdf(file_path):
                 )
 
                 text = pytesseract.image_to_string(
-                    image
+                    image, timeout=45
                 )
 
             pages.append(text)
@@ -44,7 +44,7 @@ def extract_image(file_path):
     with Image.open(file_path) as image:
 
         text = pytesseract.image_to_string(
-            image.convert("RGB")
+            image.convert("RGB"), timeout=45
         )
 
     return clean_text(text)

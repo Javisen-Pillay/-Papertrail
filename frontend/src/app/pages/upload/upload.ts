@@ -36,6 +36,15 @@ export class Upload {
 
   demoMode = environment.demoMode;
 
+  inputMode: 'upload' | 'sample' = 'upload';
+
+  changeMode(mode: 'upload' | 'sample') {
+    this.inputMode = mode;
+    this.file.set(null);
+    this.result.set(null);
+    this.error.set('');
+  }
+
   selectedSample = 'invoice.pdf';
 
   samples = [
@@ -78,13 +87,15 @@ export class Upload {
   classify() {
     const file = this.file();
 
-    if ((!file && !this.demoMode) || this.loading()) return;
+    const useSample = this.demoMode && this.inputMode === 'sample';
+
+    if ((!file && !useSample) || this.loading()) return;
 
     this.loading.set(true);
     this.error.set('');
     this.result.set(null);
 
-    const request = this.demoMode
+    const request = useSample
       ? this.api.classifySample(
           this.selectedSample,
           this.selectedModel

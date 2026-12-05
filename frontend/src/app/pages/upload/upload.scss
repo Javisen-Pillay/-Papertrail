@@ -107,3 +107,20 @@ pre {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.input-mode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.input-mode button {
+  flex: 1;
+}
+
+.input-mode .active-mode {
+  background: #eff6ff;
+  color: #2563eb;
+  border-color: #2563eb;
+}
