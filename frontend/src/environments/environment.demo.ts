@@ -1,4 +1,4 @@
 export const environment = {
-  apiUrl: 'http://localhost:8002',
+  apiUrl: 'https://papertrail-9t3e.onrender.com',
   demoMode: true
 };
