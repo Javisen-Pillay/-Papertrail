@@ -1,1 +1,83 @@
-<p>models works!</p>
+<div class="page-header">
+  <div>
+    <h1>Model performance</h1>
+    <p>Compare machine learning experiments and validation metrics.</p>
+  </div>
+</div>
+
+@if (error()) {
+  <div class="error-message">{{ error() }}</div>
+}
+
+@if (loading()) {
+  <p class="muted">Loading model metrics...</p>
+}
+
+@if (bestModel(); as best) {
+  <div class="summary-grid">
+
+    <div class="panel">
+      <p class="muted">Trained models</p>
+      <h2>{{ models().length }}</h2>
+    </div>
+
+    <div class="panel">
+      <p class="muted">Best validation F1</p>
+      <h2>{{ best.f1_score | percent:'1.2-2' }}</h2>
+    </div>
+
+    <div class="panel">
+      <p class="muted">Best model by F1</p>
+      <h2 class="model-name">{{ best.model }}</h2>
+    </div>
+
+  </div>
+}
+
+<section class="panel comparison">
+  <h3>Validation metrics comparison</h3>
+  <div #comparisonChart class="chart"></div>
+</section>
+
+<section class="panel">
+  <h3>Experiment results</h3>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Accuracy</th>
+          <th>Precision</th>
+          <th>Recall</th>
+          <th>F1 score</th>
+          <th>Training time</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (model of models(); track model.id) {
+          <tr>
+            <td>
+              {{ model.model }}
+              @if (model.id === bestModel()?.id) {
+                <span class="best-label">Best F1</span>
+              }
+            </td>
+            <td>{{ model.accuracy | percent:'1.2-2' }}</td>
+            <td>{{ model.precision | percent:'1.2-2' }}</td>
+            <td>{{ model.recall | percent:'1.2-2' }}</td>
+            <td><strong>{{ model.f1_score | percent:'1.2-2' }}</strong></td>
+            <td>{{ model.training_time_seconds | number:'1.4-4' }}s</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="muted note">
+    Metrics are calculated on the validation split of the synthetic
+    document dataset. Precision, recall and F1 use macro averaging.
+    These results do not establish real-world classification accuracy.
+  </p>
+</section>

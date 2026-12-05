@@ -1,0 +1,109 @@
+.upload-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.upload-area {
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  background: #f8fafc;
+  padding: 36px 20px;
+  text-align: center;
+}
+
+.upload-area > mat-icon {
+  color: #2563eb;
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 12px;
+}
+
+.upload-area p {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.selected-file {
+  font-weight: 600;
+  color: #2563eb !important;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #64748b;
+}
+
+.result-panel {
+  margin-top: 24px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.result-grid > div {
+  background: #f8fafc;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.result-grid p {
+  font-size: 12px;
+}
+
+.result-grid h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.category {
+  text-transform: capitalize;
+  color: #2563eb;
+}
+
+.probability {
+  margin-bottom: 16px;
+}
+
+.probability-label {
+  display: flex;
+  justify-content: space-between;
+  text-transform: capitalize;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.progress-track {
+  background: #e2e8f0;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: #2563eb;
+  height: 100%;
+}
+
+pre {
+  background: #f8fafc;
+  padding: 18px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .result-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

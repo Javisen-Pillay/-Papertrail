@@ -1,1 +1,113 @@
-<p>documents works!</p>
+<div class="page-header">
+  <div>
+    <h1>Documents</h1>
+    <p>Browse and manage previously classified documents.</p>
+  </div>
+
+  <a mat-flat-button routerLink="/upload">
+    <mat-icon>add</mat-icon>
+    Upload document
+  </a>
+</div>
+
+@if (error()) {
+  <div class="error-message">{{ error() }}</div>
+}
+
+<section class="panel">
+
+  <div class="search-bar">
+    <mat-icon>search</mat-icon>
+    <input
+      type="search"
+      aria-label="Search documents"
+      placeholder="Search filename, category or model..."
+      (input)="search.set($any($event.target).value)"
+    />
+  </div>
+
+  <p class="muted">{{ filteredDocuments().length }} documents</p>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Filename</th>
+          <th>Category</th>
+          <th>Model</th>
+          <th>Confidence</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (document of filteredDocuments(); track document.id) {
+          <tr>
+            <td>{{ document.filename }}</td>
+            <td>
+              <span class="category-badge">
+                {{ document.category }}
+              </span>
+            </td>
+            <td>{{ document.model }}</td>
+            <td>{{ document.confidence | percent:'1.1-1' }}</td>
+            <td>{{ document.created_at | date:'mediumDate' }}</td>
+            <td>
+              <button
+                mat-icon-button
+                aria-label="View document"
+                (click)="view(document)"
+              >
+                <mat-icon>visibility</mat-icon>
+              </button>
+
+              <button
+                mat-icon-button
+                aria-label="Delete document"
+                [disabled]="deleting() !== null"
+                (click)="remove(document)"
+              >
+                <mat-icon class="delete-icon">delete_outline</mat-icon>
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6">
+              {{ loading() ? 'Loading...' : 'No documents found.' }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
+
+@if (selected(); as document) {
+  <section class="panel details">
+
+    <div class="details-header">
+      <h3>{{ document.filename }}</h3>
+      <button
+        mat-icon-button
+        aria-label="Close details"
+        (click)="selected.set(null)"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="metadata">
+      <p>Category: <strong>{{ document.category }}</strong></p>
+      <p>Model: <strong>{{ document.model }}</strong></p>
+      <p>Confidence: <strong>{{ document.confidence | percent:'1.1-1' }}</strong></p>
+      <p>Words: <strong>{{ document.word_count }}</strong></p>
+      <p>Processing: <strong>{{ document.processing_time_seconds | number:'1.2-2' }}s</strong></p>
+    </div>
+
+    <h3>Extracted text</h3>
+    <pre>{{ document.extracted_text }}</pre>
+
+  </section>
+}

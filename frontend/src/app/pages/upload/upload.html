@@ -1,1 +1,118 @@
-<p>upload works!</p>
+<div class="page-header">
+  <div>
+    <h1>Upload document</h1>
+    <p>Extract text and classify documents using machine learning.</p>
+  </div>
+</div>
+
+@if (error()) {
+  <div class="error-message">{{ error() }}</div>
+}
+
+<section class="panel upload-panel">
+
+  <div class="upload-area">
+    <mat-icon>cloud_upload</mat-icon>
+    <h3>Select a document</h3>
+    <p>PDF, PNG, JPG, JPEG, TIFF or TXT</p>
+    <p class="muted">Maximum file size: 5 MB</p>
+
+    <input
+      #fileInput
+      type="file"
+      accept=".pdf,.png,.jpg,.jpeg,.tiff,.txt"
+      (change)="onFileSelected($event)"
+      [disabled]="loading()"
+      hidden
+    />
+
+    <button
+      mat-stroked-button
+      (click)="fileInput.click()"
+      [disabled]="loading()"
+    >
+      Choose file
+    </button>
+
+    @if (file(); as selected) {
+      <p class="selected-file">{{ selected.name }}</p>
+    }
+  </div>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Classification model</mat-label>
+    <mat-select [(ngModel)]="selectedModel" [disabled]="loading()">
+      @for (model of models; track model.id) {
+        <mat-option [value]="model.id">
+          {{ model.name }}
+        </mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <button
+    mat-flat-button
+    [disabled]="!file() || loading()"
+    (click)="classify()"
+  >
+    <mat-icon>psychology</mat-icon>
+    {{ loading() ? 'Processing...' : 'Classify document' }}
+  </button>
+
+  @if (loading()) {
+    <div class="loading">
+      <mat-spinner diameter="32"></mat-spinner>
+      <p>Extracting text and running inference...</p>
+    </div>
+  }
+
+</section>
+
+@if (result(); as document) {
+
+  <section class="panel result-panel">
+    <h3>Classification result</h3>
+
+    <div class="result-grid">
+      <div>
+        <p class="muted">Predicted category</p>
+        <h2 class="category">{{ document.category }}</h2>
+      </div>
+      <div>
+        <p class="muted">Confidence</p>
+        <h2>{{ document.confidence | percent:'1.1-1' }}</h2>
+      </div>
+      <div>
+        <p class="muted">Word count</p>
+        <h2>{{ document.word_count }}</h2>
+      </div>
+      <div>
+        <p class="muted">Processing time</p>
+        <h2>{{ document.processing_time_seconds | number:'1.2-2' }}s</h2>
+      </div>
+    </div>
+
+    <p class="muted">Model: {{ document.model }}</p>
+
+    <h3>Classification probabilities</h3>
+
+    @for (item of document.probabilities | keyvalue; track item.key) {
+      <div class="probability">
+        <div class="probability-label">
+          <span>{{ item.key }}</span>
+          <strong>{{ item.value | percent:'1.1-1' }}</strong>
+        </div>
+        <div class="progress-track">
+          <div
+            class="progress-fill"
+            [style.width.%]="item.value * 100"
+          ></div>
+        </div>
+      </div>
+    }
+
+    <h3>Extracted text</h3>
+    <pre>{{ document.extracted_text }}</pre>
+
+  </section>
+}
