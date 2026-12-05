@@ -27,3 +27,4 @@ mlflow.db
 # Coverage
 .coverage
 htmlcov/
+.venv-old/
