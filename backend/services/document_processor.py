@@ -10,13 +10,16 @@ from backend.services.classifier import (
 )
 
 
-def process_document(file_path):
+def process_document(
+    file_path,
+    model="scikit-learn",
+):
 
     start = time.perf_counter()
 
     text = extract_document(file_path)
 
-    result = classify_text(text)
+    result = classify_text(text, model)
 
     return {
         "filename": Path(file_path).name,
